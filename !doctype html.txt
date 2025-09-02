@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¿Puedo ser tu novio?</title>
+  <style>
+    :root{
+      --lilac:#E6C2F0;
+      --red: #d32f2f;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: var(--lilac);
+    }
+
+    body::before{
+      content: "";
+      position:fixed;
+      inset:0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g><circle cx='20' cy='36' r='10' fill='%23e91e63'/><circle cx='44' cy='36' r='10' fill='%23e91e63'/><path d='M32 8 C30 24 36 24 34 8' stroke='%234caf50' stroke-width='3' fill='none'/></g></svg>");
+      background-repeat: repeat;
+      background-size: 90px 90px;
+      opacity:0.12;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      width:min(520px,92%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border-radius:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding:2.2rem 1.6rem;
+      text-align:center;
+      position:relative;
+      backdrop-filter: blur(6px);
+    }
+
+    h1{
+      margin:0 0 1rem 0;
+      font-size:clamp(1.6rem, 4vw, 2.4rem);
+      color:var(--red);
+    }
+
+    p.sub{
+      margin:0 0 1.6rem 0;
+      color:rgba(0,0,0,0.45);
+      font-size:0.95rem;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      gap:1rem;
+      margin-top:1.5rem;
+      position:relative;
+    }
+
+    button{
+      padding:0.75rem 1.3rem;
+      border-radius:999px;
+      border:2px solid rgba(0,0,0,0.06);
+      font-weight:700;
+      cursor:pointer;
+      font-size:1rem;
+      transition:transform 180ms ease;
+    }
+
+    button:active{ transform:scale(0.98); }
+
+    .yes{
+      background:var(--red);
+      color:white;
+      box-shadow: 0 6px 18px rgba(211,47,47,0.28);
+      border: none;
+    }
+
+    .no{
+      background-color: rgba(255,255,255,0.9);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      border-radius:12px;
+      padding:0.6rem 1rem;
+    }
+
+    .message{
+      margin-top:1rem;
+      font-size:1rem;
+      opacity:0;
+      transform:translateY(8px);
+      transition:opacity 260ms ease, transform 260ms ease;
+      color:#4a2b63;
+    }
+
+    .message.show{ opacity:1; transform:translateY(0); }
+
+    /* Pantalla completa para el video */
+    #videoScreen{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:black;
+      z-index:999;
+    }
+    #videoScreen iframe{
+      width:100%;
+      height:100%;
+      border:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="mainContent">
+    <div class="card" id="card">
+      <h1>¿Puedo ser tu novio?</h1>
+      <p class="sub">(elige con el corazón ❤ o intenta atrapar el botón «No»... si puedes)</p>
+
+      <div class="actions" id="actions">
+        <button class="yes" id="yesBtn">Sí</button>
+        <button class="no" id="noBtn">No</button>
+      </div>
+
+      <div class="message" id="message">¡Qué emoción! 💜 Gracias por decir que sí.</div>
+    </div>
+  </div>
+
+  <div id="videoScreen">
+    <iframe id="ytVideo" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const actions = document.getElementById('actions');
+    const message = document.getElementById('message');
+    const videoScreen = document.getElementById('videoScreen');
+    const ytVideo = document.getElementById('ytVideo');
+    const mainContent = document.getElementById('mainContent');
+
+    function moveNoButton(){
+      const areaRect = actions.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const padding = 8;
+      const maxX = Math.max((areaRect.width - btnRect.width - padding), 0);
+      const maxY = Math.max((areaRect.height - btnRect.height - padding), 0);
+      const randX = Math.random() * maxX;
+      const randY = Math.random() * maxY;
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = (randX + padding) + 'px';
+      noBtn.style.top = (randY + padding) + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, {passive:false});
+
+    yesBtn.addEventListener('click', ()=>{
+      message.classList.add('show');
+      mainContent.style.display = 'none';
+      videoScreen.style.display = 'block';
+      ytVideo.src = "https://www.youtube.com/embed/faYK1nAWLo4?autoplay=1&playsinline=1";
+    });
+  </script>
+</body>
+</html>
